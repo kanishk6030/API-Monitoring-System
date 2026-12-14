@@ -1,0 +1,49 @@
+.page { display: flex; flex-direction: column; gap: 1.5rem; }
+.header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.eyebrow { margin: 0 0 0.5rem; color: #555; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; }
+.header h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 0.95; }
+.header p:last-child { margin: 0.8rem 0 0; color: #555; }
+.headerActions { display: flex; align-items: center; gap: 0.75rem; }
+.updated { display: inline-flex; align-items: center; gap: 0.35rem; color: #555; font-family: var(--font-mono); font-size: 0.62rem; white-space: nowrap; }
+.updated svg { width: 0.8rem; }
+.refreshButton, .clearButton { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.55rem 0.75rem; border: 2px solid var(--border-color); background: var(--primary); box-shadow: var(--shadow-hard-sm); font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.refreshButton:hover:not(:disabled), .clearButton:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border-color); }
+.refreshButton:disabled, .clearButton:disabled { cursor: not-allowed; opacity: 0.5; }
+.refreshButton svg, .clearButton svg { width: 0.9rem; }
+.spinning { animation: spin 1s linear infinite; }
+.filters { padding: 1rem; border: 2px solid var(--border-color); background: var(--surface); box-shadow: var(--shadow-hard); }
+.filterHeading { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.85rem; font-family: var(--font-mono); font-size: 0.68rem; }
+.filterHeading svg { width: 1rem; }
+.filterHeading span { padding: 0.2rem 0.4rem; background: var(--secondary); border: 1px solid var(--border-color); font-size: 0.6rem; }
+.filterControls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.65rem; }
+.filterField { display: flex; min-width: 8.5rem; flex: 1 1 8.5rem; flex-direction: column; gap: 0.3rem; }
+.filterField > span { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; text-transform: uppercase; }
+.filterField > div { position: relative; }
+.filterField select { width: 100%; min-height: 2.55rem; padding: 0.55rem 1.8rem 0.55rem 0.6rem; border: 2px solid var(--border-color); border-radius: 0; appearance: none; background: var(--surface); color: var(--foreground); font-size: 0.75rem; }
+.filterField select:focus { outline: 3px solid var(--information); outline-offset: 1px; }
+.filterField select:disabled { background: var(--surface-muted); cursor: not-allowed; color: #777; }
+.filterField > div > svg { position: absolute; top: 50%; right: 0.45rem; width: 0.9rem; pointer-events: none; transform: translateY(-50%); }
+.clearButton { background: var(--surface); box-shadow: none; }
+.filterNote { display: flex; align-items: flex-start; gap: 0.4rem; margin-top: 0.8rem; color: #555; font-size: 0.7rem; line-height: 1.4; }
+.filterNote svg { flex: 0 0 auto; width: 0.9rem; margin-top: 0.1rem; }
+.chartGrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr); gap: 1.5rem; }
+.wide { min-width: 0; }
+.chartCard { min-width: 0; }
+.emptyChart { display: flex; min-height: 15rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; padding: 1.5rem; border: 2px dashed var(--border-color); background: var(--surface-muted); text-align: center; }
+.emptyChart svg { width: 2rem; height: 2rem; padding: 0.35rem; border: 2px solid var(--border-color); background: var(--primary); }
+.emptyChart strong { font-family: var(--font-display); font-size: 0.85rem; }
+.emptyChart span { color: #555; font-size: 0.72rem; }
+.unavailable { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem; border: 2px solid var(--border-color); background: var(--information); }
+.unavailable > svg { flex: 0 0 auto; width: 1.35rem; }
+.unavailable div { display: flex; flex-direction: column; gap: 0.25rem; }
+.unavailable strong { font-family: var(--font-display); font-size: 0.85rem; }
+.unavailable span { color: #333; font-size: 0.75rem; line-height: 1.45; }
+.loading { display: flex; flex-direction: column; gap: 1.5rem; }
+.loadingTitle { width: min(24rem, 70%); height: 5rem; }
+.loadingFilters { width: 100%; height: 7rem; }
+.loadingGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.loadingCard { height: 20rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1050px) { .header { align-items: flex-start; flex-direction: column; } .headerActions { flex-wrap: wrap; } .chartGrid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .filterControls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .filterField { min-width: 0; } .clearButton { justify-content: center; } .loadingGrid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .filterControls { grid-template-columns: 1fr; } .headerActions { width: 100%; } .updated { width: 100%; } .refreshButton { flex: 1; justify-content: center; } }

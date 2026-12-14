@@ -3,3 +3,8 @@ export { Button } from './Button';
 export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './Card';
 export { Input } from './Input';
 export { PageStatus } from './PageStatus';
+export { Skeleton } from './Skeleton';
+export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from './Table';
+export { Modal } from './Modal';
+export { MetricCard } from './MetricCard';
+export { Dropdown } from './Dropdown';

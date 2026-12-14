@@ -1,0 +1,47 @@
+.page { display: flex; flex-direction: column; gap: 1.5rem; }
+.header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.eyebrow, .sectionEyebrow { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.5rem; color: #555; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; }
+.eyebrow svg { width: 0.85rem; }
+.header h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 0.95; }
+.subtitle { margin: 0.8rem 0 0; color: #555; font-size: 0.95rem; }
+.headerControls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.65rem; }
+.rangeSelector { display: flex; flex-wrap: wrap; border: 2px solid var(--border-color); background: var(--surface); }
+.rangeSelector button { min-height: 2.4rem; padding: 0.45rem 0.65rem; border: 0; border-right: 2px solid var(--border-color); background: var(--surface); font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; cursor: pointer; }
+.rangeSelector button:last-child { border-right: 0; }
+.rangeSelector button:hover, .rangeActive { background: var(--primary) !important; }
+.updated { display: inline-flex; align-items: center; gap: 0.35rem; color: #555; font-family: var(--font-mono); font-size: 0.62rem; }
+.updated svg { width: 0.8rem; }
+.chartGrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 0.8fr); gap: 1.5rem; }
+.tablesGrid { display: grid; gap: 1.5rem; }
+.tableSection { min-width: 0; }
+.sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 1rem; }
+.sectionHeading h2 { margin: 0; font-size: 1.5rem; }
+.sectionHeading > svg { width: 1.5rem; height: 1.5rem; padding: 0.2rem; border: 2px solid var(--border-color); background: var(--secondary); }
+.sectionEyebrow { margin-bottom: 0.3rem; font-size: 0.58rem; }
+.method, .statusGood, .statusBad { display: inline-flex; padding: 0.25rem 0.4rem; border: 2px solid var(--border-color); font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700; }
+.method { background: var(--information); }
+.statusGood { background: var(--secondary); }
+.statusBad { background: var(--error); }
+.number, .mono, .unavailable { font-family: var(--font-mono); font-size: 0.72rem; }
+.unavailable { color: #777; }
+.emptyState { display: flex; min-height: 13rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 2rem; border: 2px solid var(--border-color); background: var(--surface); box-shadow: var(--shadow-hard); text-align: center; }
+.emptyState svg { width: 2rem; height: 2rem; padding: 0.35rem; border: 2px solid var(--border-color); background: var(--primary); }
+.emptyState strong { font-family: var(--font-display); }
+.emptyState span { max-width: 25rem; color: #555; font-size: 0.8rem; }
+.note { display: flex; align-items: center; gap: 0.7rem; padding: 0.9rem 1rem; border: 2px solid var(--border-color); background: var(--information); font-size: 0.76rem; line-height: 1.4; }
+.note > svg { flex: 0 0 auto; width: 1.25rem; }
+.note a { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: auto; color: var(--foreground); font-weight: 700; white-space: nowrap; }
+.note a svg { width: 0.85rem; }
+.spinning { animation: spin 1s linear infinite; }
+.loadingGrid { display: flex; flex-direction: column; gap: 1.5rem; }
+.loadingHeader { display: flex; justify-content: space-between; gap: 1rem; }
+.loadingKpis, .loadingPanels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.loadingPanels { grid-template-columns: 1.5fr 0.8fr; }
+.skeletonTitle { width: min(23rem, 60%); height: 5rem; }
+.skeletonButton { width: 8rem; height: 2.75rem; }
+.skeletonKpi { height: 9rem; }
+.skeletonChart { height: 24rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1100px) { .header { align-items: flex-start; flex-direction: column; } .headerControls { justify-content: flex-start; } .chartGrid { grid-template-columns: 1fr; } }
+@media (max-width: 800px) { .loadingKpis { grid-template-columns: repeat(2, 1fr); } .loadingPanels { grid-template-columns: 1fr; } .note { align-items: flex-start; flex-wrap: wrap; } .note a { margin-left: 2rem; } }
+@media (max-width: 520px) { .rangeSelector { width: 100%; } .rangeSelector button { flex: 1; padding-inline: 0.25rem; } .headerControls { width: 100%; } .headerControls > button { flex: 1; } .updated { width: 100%; } .loadingKpis { grid-template-columns: 1fr; } }

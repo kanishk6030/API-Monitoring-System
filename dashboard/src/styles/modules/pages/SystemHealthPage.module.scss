@@ -1,0 +1,57 @@
+.page { display: flex; flex-direction: column; gap: 1.5rem; }
+.header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.eyebrow { margin: 0 0 0.45rem; color: #555; font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.12em; }
+.header h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 0.95; }
+.header p:last-child { margin: 0.8rem 0 0; color: #555; }
+.aggregate { display: flex; align-items: center; gap: 0.85rem; padding: 1rem; border: 2px solid var(--border-color); background: var(--secondary); box-shadow: var(--shadow-hard); }
+.aggregateIcon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid var(--border-color); background: var(--surface); }
+.aggregateIcon svg { width: 1.4rem; }
+.aggregate > div:nth-child(2) { display: flex; flex: 1; flex-direction: column; gap: 0.2rem; }
+.aggregate strong { font-family: var(--font-display); }
+.aggregate span { font-family: var(--font-mono); font-size: 0.65rem; }
+.healthy, .unknown { display: inline-flex; align-items: center; padding: 0.28rem 0.45rem; border: 2px solid var(--border-color); font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; white-space: nowrap; }
+.healthy { background: var(--secondary); }
+.unknown { background: var(--surface-muted); color: #666; }
+.sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 1rem; }
+.sectionHeading h2 { margin: 0; font-size: 1.5rem; }
+.sectionHeading > svg { width: 1.3rem; height: 1.3rem; }
+.serviceGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.serviceCard { min-width: 0; box-shadow: var(--shadow-hard); }
+.serviceCard :global(.cardHeader) { padding: 1rem; }
+.serviceCard :global(.cardContent) { padding: 1rem; padding-top: 0; }
+.serviceHeader { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.serviceIcon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 2px solid var(--border-color); background: var(--primary); }
+.serviceIcon svg { width: 1.1rem; }
+.serviceCard :global(.cardTitle) { margin-top: 0.75rem; font-size: 1rem; }
+.serviceDetail { min-height: 2.2rem; margin: 0 0 0.8rem; color: #555; font-size: 0.7rem; line-height: 1.4; }
+.serviceCard ul { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.serviceCard li { display: flex; justify-content: space-between; gap: 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid #d2cabb; font-size: 0.68rem; }
+.serviceCard li span { color: #555; }
+.serviceCard li strong { font-family: var(--font-mono); font-size: 0.6rem; text-align: right; }
+.checkedAt { display: flex; align-items: flex-start; gap: 0.25rem; margin-top: 0.8rem; color: #666; font-family: var(--font-mono); font-size: 0.55rem; line-height: 1.4; }
+.checkedAt svg { width: 0.75rem; flex: 0 0 auto; }
+.checkedAt span { color: #333; }
+.architecture { padding: 1.5rem; border: 2px solid var(--border-color); background: var(--surface); box-shadow: var(--shadow-hard); }
+.archColumn { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+.archNode { display: flex; min-width: min(100%, 20rem); align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border: 2px solid var(--border-color); background: var(--surface); box-shadow: var(--shadow-hard-sm); }
+.archNode > svg { width: 1.2rem; flex: 0 0 auto; }
+.archNode > span:not([class]) { flex: 1; font-family: var(--font-display); font-weight: 700; }
+.archNode small { color: #666; font-family: var(--font-mono); font-size: 0.58rem; }
+.archNode .healthy, .archNode .unknown { margin-left: auto; }
+.archColumn > svg { width: 1.2rem; height: 1.2rem; }
+.archSplit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 42rem); }
+.archSplit .archNode { min-width: 0; }
+.flowArrow { align-self: center; transform: rotate(90deg); }
+.note { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.9rem 1rem; border: 2px solid var(--border-color); background: var(--information); font-size: 0.75rem; line-height: 1.45; }
+.note svg { width: 1rem; flex: 0 0 auto; }
+.note code { font-family: var(--font-mono); font-weight: 700; }
+.loading { display: flex; flex-direction: column; gap: 1.5rem; }
+.loadingTitle { width: 24rem; height: 5rem; }
+.loadingBanner { height: 4rem; }
+.loadingCards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.loadingCard { height: 16rem; }
+.spinning { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1200px) { .serviceGrid, .loadingCards { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 800px) { .header { align-items: flex-start; flex-direction: column; } .serviceGrid, .loadingCards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .serviceGrid, .loadingCards { grid-template-columns: 1fr; } .aggregate { align-items: flex-start; flex-wrap: wrap; } .aggregate > .healthy, .aggregate > .unknown { margin-left: 3.6rem; } .archSplit { grid-template-columns: 1fr; } .archSplit .archNode { width: 100%; } }

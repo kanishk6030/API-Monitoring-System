@@ -1,97 +1,40 @@
 import { NavLink } from 'react-router-dom';
 import { cn } from '../../lib/utils';
-import {
-    LayoutDashboard,
-    Settings,
-    Zap,
-} from 'lucide-react';
+import { Activity, BarChart3, HeartPulse, KeyRound, LayoutDashboard, Settings, Users, X, Zap } from 'lucide-react';
 import styles from '../../styles/modules/layout/Sidebar.module.scss';
 
-const navItems = [
-    {
-        title: 'Overview',
-        href: '/',
-        icon: LayoutDashboard,
-        description: 'Main dashboard view'
-    },
-];
-
-const bottomNavItems = [
-    {
-        title: 'Settings',
-        href: '/settings',
-        icon: Settings,
-        description: 'App settings'
-    },
+const sections = [
+    { label: 'Overview', items: [{ title: 'Dashboard', href: '/', icon: LayoutDashboard }, { title: 'API Analytics', href: '/traffic', icon: BarChart3 }] },
+    { label: 'Monitoring', items: [{ title: 'Endpoints', href: '/endpoints', icon: Activity }, { title: 'System Health', href: '/status-codes', icon: HeartPulse }] },
+    { label: 'Management', items: [{ title: 'Clients', href: '/api-keys', icon: Users }] },
+    { label: 'Preferences', items: [{ title: 'Settings', href: '/settings', icon: Settings }] },
 ];
 
 export function Sidebar({ isOpen, onClose }) {
     return (
         <>
-            {isOpen && (
-                <div
-                    className={styles.mobileOverlay}
-                    onClick={onClose}
-                    aria-hidden="true"
-                />
-            )}
-            <aside
-                className={cn(styles.sidebar, !isOpen && styles.closed)}
-                aria-label="Sidebar"
-                aria-expanded={isOpen}
-            >
+            {isOpen && <button className={styles.mobileOverlay} type="button" aria-label="Close navigation" onClick={onClose} />}
+            <aside className={cn(styles.sidebar, !isOpen && styles.closed)} aria-label="Sidebar">
                 <div className={styles.sidebarContainer}>
                     <div className={styles.logoSection}>
-                        <div className={cn(styles.logoIcon, 'theme-logo-bg')}>
-                            <Zap aria-hidden="true" />
-                        </div>
-                        <div className={styles.logoText}>
-                            <h2 className="theme-text-gradient">API Monitor</h2>
-                            <p>By Code Architecture</p>
-                        </div>
+                        <div className={styles.logoIcon}><Zap aria-hidden="true" /></div>
+                        <div className={styles.logoText}><strong>API WATCH</strong><span>MONITORING CONSOLE</span></div>
+                        <button className={styles.closeButton} type="button" onClick={onClose} aria-label="Close navigation"><X /></button>
                     </div>
+                    <div className={styles.workspaceSwitcher}><span className={styles.workspaceAvatar}>A</span><span><strong>Acme workspace</strong><small>Production</small></span></div>
                     <nav className={styles.navigation} aria-label="Main navigation">
-                        <div className={styles.navList}>
-                            {navItems.map((item) => {
-                                const Icon = item.icon;
-                                return (
-                                    <NavLink
-                                        key={item.href}
-                                        to={item.href}
-                                        end={item.href === '/'}
-                                        onClick={onClose}
-                                        className={({ isActive }) =>
-                                            cn(styles.navLink, isActive && styles.active)
-                                        }
-                                    >
-                                        <Icon aria-hidden="true" />
-                                        <div className={styles.navItem}>
-                                            <div>{item.title}</div>
-                                        </div>
-                                    </NavLink>
-                                );
-                            })}
-                        </div>
-                    </nav>
-                    <div className={styles.bottomNavigation}>
-                        {bottomNavItems.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                                <NavLink
-                                    key={item.href}
-                                    to={item.href}
-                                    onClick={onClose}
-                                    className={({ isActive }) =>
-                                        cn(styles.navLink, isActive && styles.active)
-                                    }
-                                >
-                                    <Icon aria-hidden="true" />
-                                    <div className={styles.navItem}>
-                                        <div>{item.title}</div>
-                                    </div>
+                        {sections.map((section) => <div className={styles.navSection} key={section.label}>
+                            <p className={styles.sectionLabel}>{section.label}</p>
+                            <div className={styles.navList}>{section.items.map(({ title, href, icon: Icon }) => (
+                                <NavLink key={href} to={href} end={href === '/'} onClick={onClose} className={({ isActive }) => cn(styles.navLink, isActive && styles.active)}>
+                                    <Icon aria-hidden="true" /><span>{title}</span>
                                 </NavLink>
-                            );
-                        })}
+                            ))}</div>
+                        </div>)}
+                    </nav>
+                    <div className={styles.sidebarFooter}>
+                        {/* Disabled: no backend documentation API. */}
+                        <div className={styles.sidebarUser}><div className={styles.userAvatar}>SA</div><div><strong>Super admin</strong><span>Owner account</span></div><KeyRound /></div>
                     </div>
                 </div>
             </aside>

@@ -1,0 +1,13 @@
+.skeleton {
+  display: block;
+  min-height: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  background: linear-gradient(110deg, #e8e1d5 35%, #fff 50%, #e8e1d5 65%);
+  background-size: 200% 100%;
+  animation: loading 1.25s linear infinite;
+}
+
+@keyframes loading {
+  to { background-position-x: -200%; }
+}

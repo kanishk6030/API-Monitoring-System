@@ -1,120 +1,39 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
+import { Activity, ArrowRight, Eye, EyeOff, Lock, Loader2, User } from 'lucide-react';
 import { authApi } from '../api/api';
-import { Activity, Lock, User, Loader2 } from 'lucide-react';
+import { AuthShell } from './AuthShell';
 import styles from '../styles/modules/Login.module.scss';
 
-function Login({ onLoginSuccess }) {
+function Login({ onLoginSuccess, onRegister, onOnboard }) {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
-
     const loginMutation = useMutation({
         mutationFn: authApi.login,
-        onSuccess: (data) => {
-            if (data.success) {
-                // Server sets cookie `authToken`; don't persist token in localStorage
-                onLoginSuccess();
-            } else {
-                setError(data.message);
-            }
-        },
-        onError: (error) => {
-            setError(error.response?.data?.message || 'Failed to connect to server');
-        },
+        onSuccess: (data) => data.success ? onLoginSuccess() : setError(data.message),
+        onError: (requestError) => setError(requestError.response?.data?.message || 'Unable to connect to API Watch. Try again.'),
     });
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
+    const handleSubmit = (event) => {
+        event.preventDefault();
         setError('');
-        loginMutation.mutate({ username, password });
+        if (!username.trim() || !password) return setError('Enter your username and password to continue.');
+        loginMutation.mutate({ username: username.trim(), password });
     };
-
     return (
-        <div className={styles.container}>
-            {/* Animated background elements */}
-            <div className={styles.backgroundElements}>
-                <div className={`${styles.backgroundOrb} ${styles.orb1}`}></div>
-                <div className={`${styles.backgroundOrb} ${styles.orb2}`}></div>
-                <div className={`${styles.backgroundOrb} ${styles.orb3}`}></div>
+        <AuthShell eyebrow="SECURE ACCESS" title="Welcome back." description="Sign in to your monitoring workspace and keep every endpoint in view.">
+            <form onSubmit={handleSubmit} className={styles.form} noValidate>
+                {error && <div className={styles.errorMessage} role="alert"><strong>AUTHENTICATION ERROR</strong><span>{error}</span></div>}
+                <div className={styles.inputGroup}><label htmlFor="username">Username</label><div className={styles.inputContainer}><User aria-hidden="true" /><input id="username" type="text" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} disabled={loginMutation.isPending} placeholder="your-workspace-username" /></div></div>
+                <div className={styles.inputGroup}><label htmlFor="password">Password</label><div className={styles.inputContainer}><Lock aria-hidden="true" /><input id="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} disabled={loginMutation.isPending} placeholder="Enter your password" /><button className={styles.passwordToggle} type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff /> : <Eye />}</button></div></div>
+                <button className={styles.submitButton} type="submit" disabled={loginMutation.isPending}>{loginMutation.isPending ? <><Loader2 className={styles.spinner} /> Signing in...</> : <>Sign in to dashboard <ArrowRight /></>}</button>
+            </form>
+            <div className={styles.authLinks}>
+                <button type="button" onClick={onRegister}>Need workspace access? <span>Registration instructions</span> <ArrowRight /></button>
+                <button type="button" onClick={onOnboard}>First-time setup <Activity /></button>
             </div>
-
-            <div className={styles.loginCard}>
-                <div className={styles.cardHeader}>
-                    <div className={styles.logoContainer}>
-                        <Activity />
-                    </div>
-                    <h1 className={styles.title}>
-                        API Monitor
-                    </h1>
-                    <p className={styles.description}>
-                        Sign in to access your dashboard
-                    </p>
-                </div>
-                <div className={styles.cardContent}>
-                    {error && (
-                        <div className={styles.errorMessage}>
-                            {error}
-                        </div>
-                    )}
-                    <form onSubmit={handleSubmit} className={styles.form}>
-                        <div className={styles.inputGroup}>
-                            <label htmlFor="username" className={styles.label}>
-                                Username
-                            </label>
-                            <div className={styles.inputContainer}>
-                                <User />
-                                <input
-                                    type="text"
-                                    id="username"
-                                    value={username}
-                                    onChange={(e) => setUsername(e.target.value)}
-                                    required
-                                    disabled={loginMutation.isPending}
-                                    className={styles.input}
-                                    placeholder="Enter your username"
-                                />
-                            </div>
-                        </div>
-                        <div className={styles.inputGroup}>
-                            <label htmlFor="password" className={styles.label}>
-                                Password
-                            </label>
-                            <div className={styles.inputContainer}>
-                                <Lock />
-                                <input
-                                    type="password"
-                                    id="password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    required
-                                    disabled={loginMutation.isPending}
-                                    className={styles.input}
-                                    placeholder="Enter your password"
-                                />
-                            </div>
-                        </div>
-                        <button
-                            type="submit"
-                            className={styles.submitButton}
-                            disabled={loginMutation.isPending}
-                        >
-                            <div className={styles.buttonContent}>
-                                {loginMutation.isPending ? (
-                                    <>
-                                        <Loader2 className="animate-spin" />
-                                        Signing in...
-                                    </>
-                                ) : (
-                                    'Sign In'
-                                )}
-                            </div>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
+        </AuthShell>
     );
 }
-
 export default Login;

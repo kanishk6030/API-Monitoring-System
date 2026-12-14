@@ -17,7 +17,11 @@ export default defineConfig({
         host: '0.0.0.0',
         port: 5173,
         proxy: {
-            '/api': {
+            '/api/': {
+                target: 'http://localhost:5000',
+                changeOrigin: true,
+            },
+            '/health': {
                 target: 'http://localhost:5000',
                 changeOrigin: true,
             },

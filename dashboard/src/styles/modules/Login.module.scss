@@ -1,440 +1,74 @@
-.container {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    background: linear-gradient(to bottom right,
-            rgb(76, 29, 149),
-            rgb(109, 40, 217),
-            rgb(67, 56, 202));
-    position: relative;
-    overflow: hidden;
-}
-
-.backgroundElements {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-}
-
-.backgroundOrb {
-    position: absolute;
-    width: 20rem;
-    height: 20rem;
-    border-radius: 50%;
-    mix-blend-mode: multiply;
-    filter: blur(3rem);
-    opacity: 0.2;
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-
-    &.orb1 {
-        top: -10rem;
-        right: -10rem;
-        background-color: rgb(168, 85, 247);
-    }
-
-    &.orb2 {
-        bottom: -10rem;
-        left: -10rem;
-        background-color: rgb(99, 102, 241);
-        animation-delay: 1s;
-    }
-
-    &.orb3 {
-        top: 10rem;
-        left: 10rem;
-        background-color: rgb(236, 72, 153);
-        animation-delay: 2s;
-    }
-}
-
-.loginCard {
-    width: 100%;
-    max-width: 28rem;
-    // Use glass-strong utility class
-    background: var(--theme-glass-strong-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--theme-glass-strong-border);
-    border-radius: 0.5rem;
-    animation: fadeIn 0.5s ease-in-out;
-    position: relative;
-    z-index: 10;
-}
-
-.cardHeader {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    text-align: center;
-    padding: 1.5rem 1.5rem 0;
-}
-
-.logoContainer {
-    margin: 0 auto;
-    width: 4rem;
-    height: 4rem;
-    background: linear-gradient(to bottom right,
-            rgb(168, 85, 247),
-            rgb(99, 102, 241));
-    border-radius: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 25px -3px rgba(168, 85, 247, 0.5);
-
-    svg {
-        width: 2rem;
-        height: 2rem;
-        color: white;
-    }
-}
-
-.title {
-    font-size: 1.875rem;
-    font-weight: 700;
-    background: linear-gradient(to right,
-            rgb(196, 181, 253),
-            rgb(129, 140, 248));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0;
-}
-
-.cardContent {
-    padding: 0 1.5rem 1.5rem;
-}
-
-.errorMessage {
-    margin-bottom: 1rem;
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    background-color: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.5);
-    color: rgb(248, 113, 113);
-    font-size: 0.875rem;
-    animation: fadeIn 0.5s ease-in-out;
-}
-
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.inputGroup {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.label {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: hsl(var(--foreground));
-}
-
-.inputContainer {
-    position: relative;
-
-    svg {
-        position: absolute;
-        left: 0.75rem;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 1rem;
-        height: 1rem;
-        color: hsl(var(--muted-foreground));
-    }
-}
-
-.input {
-    width: 100%;
-    padding: 0.625rem 0.75rem 0.625rem 2.5rem;
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.375rem;
-    background: hsl(var(--background));
-    color: hsl(var(--foreground));
-    font-size: 0.875rem;
-    transition: all 0.2s ease;
-
-    &::placeholder {
-        color: hsl(var(--muted-foreground));
-    }
-
-    &:focus {
-        outline: none;
-        border-color: hsl(var(--ring));
-        box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
-    }
-
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-}
-
-.submitButton {
-    width: 100%;
-    background: linear-gradient(to right,
-            rgb(168, 85, 247),
-            rgb(99, 102, 241));
-    color: white;
-    border: none;
-    border-radius: 0.375rem;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 10px 15px -3px rgba(168, 85, 247, 0.5);
-
-    &:hover:not(:disabled) {
-        background: linear-gradient(to right,
-                rgb(147, 51, 234),
-                rgb(79, 70, 229));
-        transform: translateY(-1px);
-        box-shadow: 0 15px 25px -5px rgba(168, 85, 247, 0.6);
-    }
-
-    &:disabled {
-        opacity: 0.7;
-        cursor: not-allowed;
-        transform: none;
-    }
-
-    &:focus {
-        outline: none;
-        box-shadow: 0 0 0 2px hsl(var(--ring));
-    }
-}
-
-.buttonContent {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-
-    svg {
-        width: 1rem;
-        height: 1rem;
-    }
-}
-
-.footerText {
-    margin-top: 1rem;
-    text-align: center;
-    font-size: 0.875rem;
-    color: hsl(var(--muted-foreground));
-}
-
-.credentialsHighlight {
-    color: hsl(var(--primary));
-    font-weight: 500;
-}
-
-.cardContent {
-    padding: 0 1.5rem 1.5rem;
-}
-
-.errorMessage {
-    margin-bottom: 1rem;
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    background-color: hsla(0, 84%, 60%, 0.1);
-    border: 1px solid hsla(0, 84%, 60%, 0.5);
-    color: hsl(0, 84%, 70%);
-    font-size: 0.875rem;
-    animation: fadeIn 0.5s ease-in-out;
-}
-
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.inputGroup {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.label {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: hsl(var(--foreground));
-}
-
-.inputContainer {
-    position: relative;
-
-    svg {
-        position: absolute;
-        left: 0.75rem;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 1rem;
-        height: 1rem;
-        color: hsl(var(--muted-foreground));
-    }
-}
-
-.input {
-    width: 100%;
-    padding: 0.625rem 0.75rem 0.625rem 2.5rem;
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.375rem;
-    background: hsl(var(--background));
-    color: hsl(var(--foreground));
-    font-size: 0.875rem;
-    transition: border-color 0.2s ease;
-
-    &::placeholder {
-        color: hsl(var(--muted-foreground));
-    }
-
-    &:focus {
-        outline: none;
-        border-color: hsl(var(--ring));
-        box-shadow: 0 0 0 2px hsl(var(--ring) 0.2);
-    }
-
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-}
-
-.submitButton {
-    width: 100%;
-    background: linear-gradient(to right,
-            hsl(265, 82%, 50%),
-            hsl(245, 80%, 55%));
-    color: white;
-    border: none;
-    border-radius: 0.375rem;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 10px 15px -3px hsla(265, 82%, 50%, 0.5);
-
-    &:hover:not(:disabled) {
-        background: linear-gradient(to right,
-                hsl(265, 82%, 45%),
-                hsl(245, 80%, 50%));
-        transform: translateY(-1px);
-        box-shadow: 0 15px 25px -5px hsla(265, 82%, 50%, 0.6);
-    }
-
-    &:disabled {
-        opacity: 0.7;
-        cursor: not-allowed;
-        transform: none;
-    }
-
-    &:focus {
-        outline: none;
-        box-shadow: 0 0 0 2px hsl(var(--ring));
-    }
-}
-
-.buttonContent {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-
-    svg {
-        width: 1rem;
-        height: 1rem;
-    }
-}
-
-.footerText {
-    margin-top: 1rem;
-    text-align: center;
-    font-size: 0.875rem;
-    color: hsl(var(--muted-foreground));
-}
-
-.credentialsHighlight {
-    color: hsl(var(--primary));
-    font-weight: 500;
-}
-
-/* Light theme adjustments */
-:global(.theme-light) {
-    .container {
-        background: linear-gradient(to bottom right,
-                hsl(210, 100%, 97%),
-                hsl(220, 50%, 95%),
-                hsl(230, 30%, 93%));
-    }
-
-    .backgroundOrb {
-        &.orb1 {
-            background-color: hsl(220, 70%, 60%);
-        }
-
-        &.orb2 {
-            background-color: hsl(210, 80%, 65%);
-        }
-
-        &.orb3 {
-            background-color: hsl(200, 75%, 70%);
-        }
-    }
-
-    .logoContainer {
-        background: linear-gradient(to bottom right,
-                hsl(220, 70%, 45%),
-                hsl(210, 80%, 55%));
-        box-shadow: 0 10px 25px -3px hsla(220, 70%, 45%, 0.3);
-    }
-
-    .title {
-        background: linear-gradient(to right,
-                hsl(220, 70%, 50%),
-                hsl(210, 80%, 60%));
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    .submitButton {
-        background: linear-gradient(to right,
-                hsl(220, 70%, 45%),
-                hsl(210, 80%, 55%));
-        box-shadow: 0 10px 15px -3px hsla(220, 70%, 45%, 0.3);
-
-        &:hover:not(:disabled) {
-            background: linear-gradient(to right,
-                    hsl(220, 70%, 40%),
-                    hsl(210, 80%, 50%));
-            box-shadow: 0 15px 25px -5px hsla(220, 70%, 45%, 0.4);
-        }
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pulse {
-    50% {
-        opacity: 0.1;
-    }
-}
+.authPage { display: grid; min-height: 100vh; grid-template-columns: minmax(0, 1.05fr) minmax(26rem, 0.95fr); background: var(--background); color: var(--foreground); }
+.brandPanel { position: relative; display: flex; min-height: 100vh; flex-direction: column; overflow: hidden; padding: clamp(2rem, 6vw, 6rem); background: var(--primary); border-right: 3px solid var(--border-color); }
+.brandGrid { position: absolute; inset: 0; opacity: 0.2; background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px); background-size: 2.5rem 2.5rem; }
+.brandContent, .brandFooter { position: relative; z-index: 2; }
+.brandContent { max-width: 38rem; margin: auto 0; }
+.brandMark, .cardIcon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 3px solid var(--border-color); background: var(--surface); box-shadow: 4px 4px 0 var(--border-color); }
+.brandMark svg { width: 1.8rem; height: 1.8rem; }
+.brandName { margin: 1.25rem 0 0; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 5.8rem); font-weight: 700; line-height: 0.88; letter-spacing: -0.08em; }
+.brandEyebrow, .cardEyebrow { margin: 1.5rem 0 0; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; }
+.brandContent h1 { max-width: 36rem; margin: 2rem 0 1.25rem; font-size: clamp(2.5rem, 5vw, 5.6rem); font-weight: 700; line-height: 0.93; }
+.brandContent h1 span { display: inline-block; padding: 0.1em 0.2em; background: var(--surface); box-shadow: 8px 8px 0 var(--border-color); }
+.brandDescription { max-width: 31rem; margin: 2rem 0 0; font-size: clamp(1rem, 1.4vw, 1.3rem); font-weight: 600; line-height: 1.45; }
+.brandSignal { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem; padding: 0.75rem 1rem; border: 2px solid var(--border-color); background: var(--secondary); box-shadow: var(--shadow-hard-sm); font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; }
+.brandSignal svg { width: 1rem; }
+.brandFooter { display: flex; justify-content: space-between; padding-top: 1.25rem; border-top: 2px solid var(--border-color); font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; }
+.shape { position: absolute; z-index: 1; display: grid; place-items: center; border: 3px solid var(--border-color); background: var(--surface); box-shadow: 8px 8px 0 var(--border-color); }
+.shape svg { width: 2.2rem; height: 2.2rem; }
+.shapeOne { top: 12%; right: 12%; width: 7rem; height: 7rem; transform: rotate(12deg); }
+.shapeTwo { right: 8%; bottom: 16%; width: 9rem; height: 9rem; border-radius: 50%; background: var(--purple); transform: rotate(-14deg); }
+.shapeThree { right: 38%; bottom: 8%; width: 5rem; height: 5rem; background: var(--secondary); transform: rotate(8deg); }
+.formPanel { display: grid; place-items: center; padding: 2rem clamp(1rem, 5vw, 6rem); background: var(--surface-muted); }
+.authCard { width: min(100%, 30rem); padding: clamp(1.5rem, 4vw, 3rem); border: 3px solid var(--border-color); background: var(--surface); box-shadow: 8px 8px 0 var(--border-color); }
+.cardHeader { margin-bottom: 2rem; }
+.cardIcon { width: 2.75rem; height: 2.75rem; background: var(--purple); box-shadow: 3px 3px 0 var(--border-color); }
+.cardIcon svg { width: 1.25rem; }
+.cardEyebrow { margin-top: 1.5rem; }
+.cardHeader h2 { margin: 0.5rem 0 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+.cardDescription { max-width: 25rem; margin: 0.75rem 0 0; color: #555; line-height: 1.5; }
+.form { display: flex; flex-direction: column; gap: 1.1rem; }
+.inputGroup { display: flex; flex-direction: column; gap: 0.45rem; }
+.inputGroup label { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; }
+.inputContainer { position: relative; display: flex; align-items: center; }
+.inputContainer > svg { position: absolute; left: 0.8rem; z-index: 1; width: 1rem; color: #555; pointer-events: none; }
+.input { width: 100%; }
+.inputContainer input { width: 100%; min-height: 3rem; padding: 0.75rem 2.8rem; border: 2px solid var(--border-color); border-radius: var(--radius); background: var(--surface); color: var(--foreground); font-size: 0.9rem; }
+.inputContainer input:focus { outline: none; box-shadow: 3px 3px 0 var(--information); }
+.inputContainer input::placeholder { color: #888; }
+.passwordToggle { position: absolute; right: 0.35rem; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 0; background: transparent; cursor: pointer; }
+.passwordToggle svg { width: 1rem; }
+.submitButton { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; margin-top: 0.5rem; border: 2px solid var(--border-color); background: var(--primary); box-shadow: var(--shadow-hard); font-family: var(--font-display); font-weight: 700; cursor: pointer; transition: transform 120ms ease, box-shadow 120ms ease; }
+.submitButton:hover:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--border-color); }
+.submitButton:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: none; }
+.submitButton:disabled { cursor: not-allowed; opacity: 0.6; }
+.submitButton svg { width: 1rem; }
+.spinner { animation: spin 1s linear infinite; }
+.errorMessage, .successMessage { display: flex; gap: 0.65rem; padding: 0.8rem; border: 2px solid var(--border-color); font-size: 0.78rem; line-height: 1.4; }
+.errorMessage { flex-direction: column; background: var(--error); }
+.errorMessage strong { font-family: var(--font-mono); font-size: 0.65rem; }
+.successMessage { align-items: center; background: var(--secondary); }
+.successMessage svg { flex: 0 0 auto; width: 1.1rem; }
+.authLinks { display: grid; gap: 0.5rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 2px solid var(--border-color); }
+.authLinks button, .backButton { display: flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: transparent; color: var(--foreground); font-size: 0.75rem; text-align: left; cursor: pointer; }
+.authLinks button span { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.authLinks button svg { width: 0.85rem; margin-left: auto; }
+.registrationBanner { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.9rem; border: 2px solid var(--border-color); background: var(--information); }
+.registrationBanner > svg { flex: 0 0 auto; width: 1.25rem; }
+.registrationBanner strong, .registrationBanner p, .registrationRole strong, .registrationRole p { display: block; margin: 0; }
+.registrationBanner strong { font-family: var(--font-display); font-size: 0.8rem; }
+.registrationBanner p, .registrationRole p { margin-top: 0.25rem; color: #333; font-size: 0.72rem; line-height: 1.4; }
+.registrationRoles { display: grid; gap: 0.6rem; margin: 1rem 0; }
+.registrationRole { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem; border: 2px solid var(--border-color); background: var(--surface-muted); }
+.registrationRole > svg { flex: 0 0 auto; width: 1.2rem; }
+.registrationRole strong { font-family: var(--font-display); font-size: 0.8rem; }
+.registrationSteps { display: grid; gap: 1rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+.registrationSteps li { display: flex; gap: 0.75rem; }
+.registrationSteps li > span { display: grid; place-items: center; flex: 0 0 auto; width: 2rem; height: 2rem; border: 2px solid var(--border-color); background: var(--primary); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; }
+.registrationSteps strong { font-family: var(--font-display); font-size: 0.8rem; }
+.registrationSteps p { margin: 0.2rem 0 0; color: #555; font-size: 0.72rem; line-height: 1.4; }
+.backButton { justify-content: center; width: 100%; min-height: 2.75rem; padding: 0.6rem; border: 2px solid var(--border-color); background: var(--surface); font-family: var(--font-display); font-weight: 700; }
+.backButton:hover { background: var(--primary); }
+.backButton svg { width: 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) { .authPage { grid-template-columns: 1fr; } .brandPanel { min-height: 24rem; padding: 2rem; border-right: 0; border-bottom: 3px solid var(--border-color); } .brandContent { margin: auto 0; } .brandName { font-size: 3.5rem; } .brandContent h1 { margin-top: 1.25rem; font-size: clamp(2.4rem, 8vw, 4rem); } .brandDescription { max-width: 34rem; margin-top: 1.25rem; font-size: 0.95rem; } .brandSignal { margin-top: 1.25rem; } .brandFooter { display: none; } .shapeOne { top: 8%; right: 9%; width: 4.5rem; height: 4.5rem; } .shapeTwo { right: 12%; bottom: 10%; width: 5rem; height: 5rem; } .shapeThree { display: none; } .formPanel { padding: 3rem 1rem; } }
+@media (max-width: 480px) { .brandPanel { min-height: 20rem; padding: 1.5rem; } .brandMark { width: 2.75rem; height: 2.75rem; } .brandName { margin-top: 0.9rem; font-size: 2.7rem; } .brandEyebrow { margin-top: 1rem; font-size: 0.58rem; } .brandContent h1 { margin-top: 1.25rem; font-size: 2.35rem; } .brandDescription, .brandSignal { display: none; } .authCard { padding: 1.35rem; box-shadow: 5px 5px 0 var(--border-color); } .cardHeader { margin-bottom: 1.5rem; } }

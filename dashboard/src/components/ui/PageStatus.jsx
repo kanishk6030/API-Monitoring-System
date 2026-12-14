@@ -19,7 +19,7 @@ export function PageStatus({ isLoading, error, onRetry, loadingText = 'Loading..
                     <AlertCircle aria-hidden="true" />
                 </div>
                 <p className={styles.errorTitle}>{errorText}</p>
-                <p className={styles.errorMessage}>Please check your connection and try again</p>
+                <p className={styles.errorMessage}>{error.response?.data?.message || error.message || 'Please check your connection and try again'}</p>
                 {onRetry && <Button onClick={onRetry}>Retry</Button>}
             </div>
         );

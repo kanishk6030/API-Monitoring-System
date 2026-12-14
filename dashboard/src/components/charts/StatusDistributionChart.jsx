@@ -10,8 +10,8 @@ export function StatusDistributionChart({ data }) {
     const options = useMemo(() => ({
         chart: { type: 'donut', background: 'transparent' },
         theme: { mode: chart.mode },
-        labels: data?.labels ?? ['Success', 'Client Error', 'Server Error'],
-        colors: ['#10b981', '#f59e0b', '#ef4444'],
+        labels: data?.labels ?? ['Successful requests', 'Failed requests'],
+        colors: ['#b8f28b', '#ff6b6b'],
         dataLabels: {
             enabled: true,
             style: { fontSize: '14px', fontWeight: 'bold' },
@@ -55,14 +55,14 @@ export function StatusDistributionChart({ data }) {
     return (
         <Card className={styles.chartCard}>
             <CardHeader>
-                <CardTitle>Status Code Distribution</CardTitle>
-                <CardDescription>HTTP status code breakdown</CardDescription>
+                <CardTitle>Response Outcomes</CardTitle>
+                <CardDescription>Aggregate success and failure data exposed by the analytics API.</CardDescription>
             </CardHeader>
             <CardContent>
                 {isEmpty ? (
                     <div className={styles.emptyChart}>
-                        <p>No request data available yet</p>
-                        <span>Data will appear once API requests are ingested</span>
+                        <p>No response data available</p>
+                        <span>HTTP class buckets are not exposed by the current analytics contract.</span>
                     </div>
                 ) : (
                     <Chart options={options} series={series} type="donut" height={350} />

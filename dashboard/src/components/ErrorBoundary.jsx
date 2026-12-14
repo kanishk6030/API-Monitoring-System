@@ -39,9 +39,9 @@ class ErrorBoundary extends Component {
                         textAlign: 'center',
                     }}
                 >
-                    <AlertTriangle size={48} style={{ color: 'hsl(var(--destructive))' }} aria-hidden="true" />
+                    <AlertTriangle size={48} style={{ color: 'var(--error)' }} aria-hidden="true" />
                     <h3 style={{ margin: 0 }}>Something went wrong</h3>
-                    <p style={{ color: 'hsl(var(--muted-foreground))', margin: 0, fontSize: '0.875rem' }}>
+                    <p style={{ color: 'var(--foreground)', margin: 0, fontSize: '0.875rem' }}>
                         {this.state.error?.message ?? 'An unexpected error occurred'}
                     </p>
                     <button
@@ -51,10 +51,11 @@ class ErrorBoundary extends Component {
                             alignItems: 'center',
                             gap: '0.5rem',
                             padding: '0.5rem 1rem',
-                            border: '1px solid hsl(var(--border))',
-                            borderRadius: '0.375rem',
-                            background: 'transparent',
-                            color: 'hsl(var(--foreground))',
+                            border: '2px solid var(--border-color)',
+                            borderRadius: 'var(--radius-sm)',
+                            background: 'var(--surface)',
+                            color: 'var(--foreground)',
+                            boxShadow: 'var(--shadow-hard-sm)',
                             cursor: 'pointer',
                         }}
                     >

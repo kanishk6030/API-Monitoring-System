@@ -14,7 +14,7 @@ const ICONS = {
 const COLORS = {
     success: { border: '#22c55e', icon: '#22c55e' },
     error: { border: '#ef4444', icon: '#ef4444' },
-    info: { border: 'hsl(var(--border))', icon: 'hsl(var(--primary))' },
+    info: { border: 'var(--border-color)', icon: 'var(--foreground)' },
 };
 
 function ToastItem({ toast, onRemove }) {
@@ -30,11 +30,11 @@ function ToastItem({ toast, onRemove }) {
                 alignItems: 'flex-start',
                 gap: '0.75rem',
                 padding: '0.875rem 1rem',
-                borderRadius: '0.5rem',
+                borderRadius: 'var(--radius)',
                 border: `1px solid ${colors.border}`,
-                background: 'hsl(var(--card))',
-                color: 'hsl(var(--foreground))',
-                boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
+                background: 'var(--surface)',
+                color: 'var(--foreground)',
+                boxShadow: 'var(--shadow-hard)',
                 minWidth: '280px',
                 maxWidth: '380px',
                 animation: 'fade-in 0.2s ease-out',
@@ -50,7 +50,7 @@ function ToastItem({ toast, onRemove }) {
                     border: 'none',
                     cursor: 'pointer',
                     padding: '0',
-                    color: 'hsl(var(--muted-foreground))',
+                    color: '#555',
                     flexShrink: 0,
                 }}
             >

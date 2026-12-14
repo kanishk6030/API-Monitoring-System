@@ -1,0 +1,6 @@
+.backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgba(23, 23, 23, 0.55); }
+.modal { width: min(100%, 34rem); border: 3px solid var(--border-color); background: var(--surface); box-shadow: 8px 8px 0 var(--border-color); }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 3px solid var(--border-color); background: var(--primary); }
+.header h2 { margin: 0; font-size: 1.25rem; }
+.close { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 2px solid var(--border-color); background: var(--surface); cursor: pointer; }
+.content { padding: 1.25rem; }

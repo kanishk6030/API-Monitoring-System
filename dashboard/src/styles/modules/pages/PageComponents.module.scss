@@ -6,6 +6,11 @@
 }
 
 .pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+
   h2 {
     font-size: 1.875rem;
     font-weight: 700;
@@ -16,6 +21,225 @@
   p {
     color: hsl(var(--muted-foreground));
     margin: 0;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+  color: hsl(var(--primary));
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+
+  svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+}
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid hsl(142 70% 40% / 0.25);
+  border-radius: 999px;
+  background: hsl(142 70% 40% / 0.08);
+  color: hsl(142 60% 38%);
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px hsl(142 70% 40% / 0.14);
+  }
+}
+
+.insightBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  border-radius: 0.85rem;
+  background: linear-gradient(90deg, hsl(var(--primary) / 0.11), hsl(var(--card) / 0.3));
+
+  p {
+    margin: 0.25rem 0 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+    color: hsl(var(--primary));
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    svg {
+      width: 0.8rem;
+    }
+  }
+}
+
+.insightIcon,
+.productIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.65rem;
+  background: hsl(var(--primary) / 0.13);
+  color: hsl(var(--primary));
+
+  svg {
+    width: 1.15rem;
+  }
+}
+
+.bottomGrid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.miniCard {
+  padding: 1rem 1.1rem;
+  border: 1px solid hsl(var(--border) / 0.65);
+  border-radius: 0.85rem;
+  background: hsl(var(--card) / 0.4);
+
+  strong {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+  }
+}
+
+.miniCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+
+  svg {
+    width: 0.9rem;
+    color: hsl(var(--primary));
+  }
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  svg {
+    width: 0.9rem;
+  }
+}
+
+.primaryAction {
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 8px 18px hsl(var(--primary) / 0.2);
+}
+
+.secondaryAction {
+  margin-top: 1.25rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid hsl(var(--border));
+  background: transparent;
+  color: hsl(var(--foreground));
+}
+
+.productEmptyCard {
+  max-width: 48rem;
+  border: 1px solid hsl(var(--border) / 0.65);
+  background: hsl(var(--card) / 0.45);
+
+  [class*='cardHeader'] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  [class*='cardContent'] > p {
+    max-width: 38rem;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.6;
+  }
+}
+
+.stepsList {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem;
+  border: 1px solid hsl(var(--border) / 0.5);
+  border-radius: 0.55rem;
+  background: hsl(var(--background) / 0.35);
+  font-size: 0.75rem;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: hsl(var(--primary) / 0.12);
+    color: hsl(var(--primary));
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  strong {
+    flex: 1;
+  }
+
+  svg {
+    width: 0.8rem;
+    color: hsl(var(--muted-foreground));
   }
 }
 
